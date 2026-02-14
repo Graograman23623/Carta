@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --papel-color: #fffafa;
+            --tinta-color: #7c0a3d;
+            --borde-rojo: rgba(124, 10, 61, 0.15); 
+            --adorno-verde: #556b2f; 
+        }
+
+        body {
+            background-color: #ffeef2; 
+            
+            background-image: url('fondo.jpg'); 
+            
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Special Elite', cursive;
+        }
+
+        .hoja-papel {
+            background-color: var(--papel-color);
+            color: var(--tinta-color);
+            width: 100%;
+            max-width: 580px;
+            padding: 60px 50px;
+
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+            border-radius: 4px;
+            border: 3px double var(--borde-rojo); 
+            font-size: 18px;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .hoja-papel::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px;
+            width: 60px; height: 60px;
+            border-top: 4px solid var(--adorno-verde);
+            border-left: 4px solid var(--adorno-verde);
+            border-top-left-radius: 4px;
+            opacity: 0.8;
+        }
+
+        .hoja-papel::after {
+            content: '';
+            position: absolute;
+            bottom: 10px; right: 10px;
+            width: 60px; height: 60px;
+            border-bottom: 4px solid var(--adorno-verde);
+            border-right: 4px solid var(--adorno-verde);
+            border-bottom-right-radius: 4px;
+            opacity: 0.8;
+        }
+        /* ¿que haces viendo el codigo 0____o? */
+
+        #carta {
+            white-space: pre-wrap;
+            position: relative;
+            z-index: 2;
+        }
+
+        #btn-inicio {
+            padding: 12px 40px;
+            background: var(--papel-color);
+            border: 2px solid var(--tinta-color);
+            color: var(--tinta-color);
+            font-family: 'Special Elite', cursive;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        #btn-inicio:hover {
+            background: var(--tinta-color);
+            color: var(--papel-color);
+            transform: translateY(-2px);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 9px; height: 20px;
+            background-color: var(--tinta-color);
+            animation: parpadeo 1s infinite;
+            vertical-align: sub;
+        }
+
+        @keyframes parpadeo {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        @media (max-width: 600px) {
+            body { background-attachment: scroll; }
+            .hoja-papel {
+                padding: 40px 25px;
+                background-color: rgba(255, 250, 250, 0.95);
+                backdrop-filter: blur(3px);
+                border-radius: 8px;
+            }
+            .hoja-papel::before, .hoja-papel::after {
+                width: 30px; height: 30px;
+                border-width: 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hoja-papel">
+        <div style="text-align: center; padding-top: 0px; margin-bottom: 30px;">
+            <button id="btn-inicio" onclick="comenzarCarta()">LEER</button>
+        </div>
+        
+        <div id="carta" style="display:none;"></div>
+    </div>
+
+    <script>
+        const textoCompleto = `Hey~
+
+Lamento ser algo cobarde al tener que decir esto en una ¿carta?, pero supongo que dada mi falta de habilidad con la pluma deberá ser así.
+
+Tengo un problema y eres tú. Me gustas, no sé exactamente cuánto ni para qué, pero sé que si pudiera elegir entre todos los ojos del mundo, elijo los míos cuando tú los miras.
+
+No pretendo engañar diciendo palabras vanas como "te amo" o algo así porque sería mentir. Lo que me pasa es que me gustas y es un problema porque te pienso. En los sueños tengo que robar los besos que no te doy despierto, mi olfato me engaña cuando percibe un aroma parecido al tuyo y me decepciona cuando resulta que no eres tú.
+
+Me gustas y me asusta porque no sé exactamente el motivo. ¿Quizá la forma simétrica de tu rostro? Tal vez la forma tan linda de tus labios, quizá tu actitud calmada y amable me reconforta más de lo que pude esperar. En realidad no lo sé, supongo que Pascal tenía razón: "el corazón tiene razones que la razón ignora" y me comienza a molestar.
+
+Hay días que en realidad no quiero ver a nadie ni hacer nada, así que abrazarte mientras te veo jugar me parece un buen plan, pero no puedo hacerlo porque aunque me gustas, nosotros... ¿nos conocemos? Hasta los "casi algo" tienen más mérito.
+
+Escribo esto un 13 de febrero llegando a mi casa. Debo admitir que mientras comías y me hablabas me disocié un par de veces pensando que debería besarte, recostarte en el booth y seguir besándote, sirve que no había nadie alrededor. No me hubiera importado probar el sabor restante del sushi en tu boca, pero de nuevo no podía hacerlo porque... ¿estamos saliendo?
+
+No sé qué pienses sobre mí, quizá solo imagino cosas. Así que es tu decisión lo que sea que pase, yo estoy aquí. Los amores cobardes no llegan a amores ni a historias, se quedan ahí.
+
+
+
+- Y`;
+
+        const velocidadBase = 40;
+        let i = 0;
+        const divCarta = document.getElementById('carta');
+        const btn = document.getElementById('btn-inicio');
+        const contenedorBtn = btn.parentElement;
+
+        function comenzarCarta() {
+            contenedorBtn.style.display = 'none';
+            divCarta.style.display = 'block';
+            escribir();
+        }
+
+        function escribir() {
+            if (i < textoCompleto.length) {
+                const char = textoCompleto.charAt(i);
+                divCarta.innerHTML += char;
+                i++;
+                let pausa = velocidadBase;
+                let variacion = Math.random() * 30;
+                if (char === ',') { pausa += 300; } 
+                else if (char === '.' || char === '?' || char === '!') { pausa += 600; } 
+                else if (char === '\n') { pausa += 800; }
+                setTimeout(escribir, pausa + variacion);
+            } else {
+                divCarta.innerHTML += '<span class="cursor"></span>'; 
+            }
+        }
+    </script>
+</body>
+</html>
